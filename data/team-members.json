@@ -58,5 +58,15 @@
     "bioPage": "maggie-bio.html",
     "status": "accepting",
     "order": 6
+  },
+  {
+    "id": "cara-tsombakos",
+    "name": "Cara Tsombakos, LMHC",
+    "title": "Licensed Mental Health Counselor",
+    "bio": "Cara brings warmth, directness, and humor to help children, teens, and adults work through trauma, anxiety, depression, and low self-esteem, drawing on residential, outpatient, animal-assisted, and nature-based experience. Accepting new clients now.",
+    "image": "src/cara-tsombakos.jpg",
+    "bioPage": "cara-bio.html",
+    "status": "accepting",
+    "order": 7
   }
 ]
