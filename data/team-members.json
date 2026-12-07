@@ -68,5 +68,14 @@
     "bioPage": "cara-bio.html",
     "status": "accepting",
     "order": 7
+  },
+  {
+    "id": "maggie-mcneil",
+    "name": "Maggie McNeil, LSW",
+    "title": "Operations Manager",
+    "bio": "Maggie keeps Moving Mountains running smoothly. Drawing on a background in social work and human services, she is often the first point of contact for new clients, helping make getting started with therapy feel welcoming and less overwhelming. She also manages intake, waitlists, insurance billing, and the systems that support our practice.",
+    "image": "src/maggie-mcneil.jpg",
+    "bioPage": "maggie-mcneil-bio.html",
+    "order": 8
   }
 ]
