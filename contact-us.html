@@ -10,7 +10,7 @@
   <script src="js/analytics-manager.js"></script>
 
   <title>Contact Us | Moving Mountains Counseling & Wellness</title>
-  <meta name="description" content="Reach out to Moving Mountains Counseling & Wellness in Princeton, MA. We're in-network with BCBS and offer telehealth and in-person therapy. We reply within one business day.">
+  <meta name="description" content="Reach out to Moving Mountains Counseling & Wellness in Princeton and Northborough, MA. We're in-network with BCBS and offer telehealth and in-person therapy. We reply within one business day.">
   <link rel="canonical" href="https://mmcounselingwellness.com/contact-us" />
   <link href="dist/output.css" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -67,12 +67,15 @@
           <dl class="mt-10 space-y-4 text-base/7 text-gray-600">
             <div class="flex gap-x-4">
               <dt class="flex-none">
-                <span class="sr-only">Address</span>
+                <span class="sr-only">Office locations</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="h-7 w-6 text-gray-400">
                   <path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </dt>
-              <dd>213 Mountain Rd, <br />Princeton, MA 01541</dd>
+              <dd class="space-y-4">
+                <p><span class="font-semibold text-gray-900">Princeton</span><br />213 Mountain Rd<br />Princeton, MA 01541</p>
+                <p><span class="font-semibold text-gray-900">Northborough</span><br />27 South St<br />Northborough, MA 01532<br /><span class="text-sm text-gray-500">Directly across from Assabet Park, with access to walking trails</span></p>
+              </dd>
             </div>
             <div class="flex gap-x-4">
               <dt class="flex-none">
@@ -93,17 +96,29 @@
         <div class="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
           <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
 
-            <!-- First / Last name -->
-            <div>
-              <label for="first-name" class="block text-sm/6 font-semibold text-gray-900">First name <span class="text-primary">*</span></label>
+            <!-- Client name -->
+            <div class="sm:col-span-2">
+              <label for="client-full-name" class="block text-sm/6 font-semibold text-gray-900">Client full name <span class="text-primary">*</span></label>
+              <p id="client-full-name-hint" class="mt-1 text-sm text-gray-500">The person who will be attending therapy.</p>
               <div class="mt-2.5">
-                <input id="first-name" type="text" name="first-name" autocomplete="given-name" required aria-required="true" class="block w-full rounded-md bg-custom px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary" />
+                <input id="client-full-name" type="text" name="client-full-name" autocomplete="name" required aria-required="true" aria-describedby="client-full-name-hint" class="block w-full rounded-md bg-custom px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary" />
               </div>
             </div>
+
+            <!-- Client age -->
             <div>
-              <label for="last-name" class="block text-sm/6 font-semibold text-gray-900">Last name <span class="text-primary">*</span></label>
+              <label for="client-age" class="block text-sm/6 font-semibold text-gray-900">Client's age <span class="text-primary">*</span></label>
               <div class="mt-2.5">
-                <input id="last-name" type="text" name="last-name" autocomplete="family-name" required aria-required="true" class="block w-full rounded-md bg-custom px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary" />
+                <input id="client-age" type="number" name="client-age" min="1" max="120" step="1" inputmode="numeric" required aria-required="true" class="block w-full rounded-md bg-custom px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary" />
+              </div>
+            </div>
+
+            <!-- Conditional: Parent/Guardian, shown when client is under 18 -->
+            <div id="guardian-section" class="hidden sm:col-span-2">
+              <label for="parent-guardian-full-name" class="block text-sm/6 font-semibold text-gray-900">Parent/Guardian full name <span class="text-primary">*</span></label>
+              <p id="guardian-hint" class="mt-1 text-sm text-gray-500">Required for clients under 18.</p>
+              <div class="mt-2.5">
+                <input id="parent-guardian-full-name" type="text" name="parent-guardian-full-name" autocomplete="off" aria-describedby="guardian-hint" disabled class="block w-full rounded-md bg-custom px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary" />
               </div>
             </div>
 
@@ -150,32 +165,116 @@
               </div>
             </div>
 
-            <!-- Session preferences -->
+            <!-- Location / session type (check all that apply) -->
             <div class="sm:col-span-2">
-              <fieldset>
-                <legend class="block text-sm/6 font-semibold text-gray-900">What type of sessions are you hoping for? <span class="text-primary">*</span></legend>
-                <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                  <label class="flex items-center gap-x-2 cursor-pointer">
-                    <input type="radio" name="session-type" value="In person" required class="h-4 w-4 border-gray-300 text-primary focus:ring-primary accent-primary" />
-                    <span class="text-sm/6 text-gray-900">In person</span>
+              <fieldset id="location-fieldset" aria-describedby="location-hint">
+                <legend class="block text-sm/6 font-semibold text-gray-900">Which session options work for you? <span class="text-primary">*</span></legend>
+                <p id="location-hint" class="mt-1 text-sm text-gray-500">Check all that apply. The more you check, the sooner we can usually find you a spot.</p>
+                <div class="mt-3 flex flex-col gap-y-3">
+                  <label class="flex items-start gap-x-2 cursor-pointer">
+                    <input type="checkbox" data-group="location" value="Princeton office (in person)" class="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                    <span class="text-sm/6 text-gray-900">In person at our Princeton office<span class="block text-xs text-gray-500">213 Mountain Rd, Princeton</span></span>
                   </label>
-                  <label class="flex items-center gap-x-2 cursor-pointer">
-                    <input type="radio" name="session-type" value="Telehealth" required class="h-4 w-4 border-gray-300 text-primary focus:ring-primary accent-primary" />
-                    <span class="text-sm/6 text-gray-900">Telehealth</span>
+                  <label class="flex items-start gap-x-2 cursor-pointer">
+                    <input type="checkbox" data-group="location" value="Northborough office (in person)" class="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                    <span class="text-sm/6 text-gray-900">In person at our Northborough office<span class="block text-xs text-gray-500">27 South St, Northborough</span></span>
                   </label>
-                  <label class="flex items-center gap-x-2 cursor-pointer">
-                    <input type="radio" name="session-type" value="Open to either" required class="h-4 w-4 border-gray-300 text-primary focus:ring-primary accent-primary" />
-                    <span class="text-sm/6 text-gray-900">Open to either</span>
+                  <label class="flex items-start gap-x-2 cursor-pointer">
+                    <input type="checkbox" data-group="location" value="Telehealth" class="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                    <span class="text-sm/6 text-gray-900">Telehealth (video)<span class="block text-xs text-gray-500">From anywhere in Massachusetts</span></span>
                   </label>
                 </div>
+                <input type="hidden" name="location-preference" id="location-preference" />
               </fieldset>
             </div>
 
-            <!-- Availability -->
+            <!-- Availability grid -->
             <div class="sm:col-span-2">
-              <label for="availability" class="block text-sm/6 font-semibold text-gray-900">What tends to work best for your schedule? <span class="text-primary">*</span></label>
-              <div class="mt-2.5">
-                <textarea id="availability" name="availability" rows="3" required aria-required="true" class="block w-full rounded-md bg-custom px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary"></textarea>
+              <fieldset id="availability-fieldset" aria-describedby="availability-hint">
+                <legend class="block text-sm/6 font-semibold text-gray-900">When are you available? <span class="text-primary">*</span></legend>
+                <p id="availability-hint" class="mt-1 text-sm text-gray-500">Please check <strong>every</strong> time that could work for you, not just your favorite. More availability helps us match you faster.</p>
+                <div class="mt-3 overflow-x-auto">
+                <table class="w-full text-sm/6">
+                  <thead>
+                    <tr>
+                      <td class="pb-2"><span class="sr-only">Day</span></td>
+                      <th scope="col" class="px-2 pb-2 text-center font-semibold text-gray-900">Morning<span class="block text-xs font-normal text-gray-500">8am–12pm</span></th>
+                      <th scope="col" class="px-2 pb-2 text-center font-semibold text-gray-900">Afternoon<span class="block text-xs font-normal text-gray-500">12–4pm</span></th>
+                      <th scope="col" class="px-2 pb-2 text-center font-semibold text-gray-900">Evening<span class="block text-xs font-normal text-gray-500">4–7pm</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-t border-gray-200">
+                      <th scope="row" class="py-2 pr-4 text-left font-semibold text-gray-900"><span class="sm:hidden">Mon</span><span class="hidden sm:inline">Monday</span></th>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Monday" value="Morning" aria-label="Monday morning (8am–12pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Monday" value="Afternoon" aria-label="Monday afternoon (12–4pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Monday" value="Evening" aria-label="Monday evening (4–7pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                    </tr>
+                    <tr class="border-t border-gray-200">
+                      <th scope="row" class="py-2 pr-4 text-left font-semibold text-gray-900"><span class="sm:hidden">Tue</span><span class="hidden sm:inline">Tuesday</span></th>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Tuesday" value="Morning" aria-label="Tuesday morning (8am–12pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Tuesday" value="Afternoon" aria-label="Tuesday afternoon (12–4pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Tuesday" value="Evening" aria-label="Tuesday evening (4–7pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                    </tr>
+                    <tr class="border-t border-gray-200">
+                      <th scope="row" class="py-2 pr-4 text-left font-semibold text-gray-900"><span class="sm:hidden">Wed</span><span class="hidden sm:inline">Wednesday</span></th>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Wednesday" value="Morning" aria-label="Wednesday morning (8am–12pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Wednesday" value="Afternoon" aria-label="Wednesday afternoon (12–4pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Wednesday" value="Evening" aria-label="Wednesday evening (4–7pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                    </tr>
+                    <tr class="border-t border-gray-200">
+                      <th scope="row" class="py-2 pr-4 text-left font-semibold text-gray-900"><span class="sm:hidden">Thu</span><span class="hidden sm:inline">Thursday</span></th>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Thursday" value="Morning" aria-label="Thursday morning (8am–12pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Thursday" value="Afternoon" aria-label="Thursday afternoon (12–4pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Thursday" value="Evening" aria-label="Thursday evening (4–7pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                    </tr>
+                    <tr class="border-t border-gray-200">
+                      <th scope="row" class="py-2 pr-4 text-left font-semibold text-gray-900"><span class="sm:hidden">Fri</span><span class="hidden sm:inline">Friday</span></th>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Friday" value="Morning" aria-label="Friday morning (8am–12pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Friday" value="Afternoon" aria-label="Friday afternoon (12–4pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                      <td class="py-2 text-center">
+                        <input type="checkbox" data-group="availability" data-day="Friday" value="Evening" aria-label="Friday evening (4–7pm)" class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary accent-primary" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                </div>
+                <input type="hidden" name="availability" id="availability" />
+              </fieldset>
+              <div class="mt-4">
+                <label for="availability-notes" class="block text-sm/6 font-semibold text-gray-900">Anything else about your schedule?</label>
+                <p id="availability-notes-hint" class="mt-1 text-sm text-gray-500">Optional. For example: "Tuesdays after 5:30pm only" or "my schedule changes every other week."</p>
+                <div class="mt-2.5">
+                  <textarea id="availability-notes" name="availability-notes" rows="2" aria-describedby="availability-notes-hint" class="block w-full rounded-md bg-custom px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-primary"></textarea>
+                </div>
               </div>
             </div>
 
@@ -285,6 +384,48 @@
         hearAboutUsOtherSection.classList.toggle('hidden', radio.value !== 'Other');
       });
     });
+
+    // Parent/Guardian: shown and required when the client is under 18
+    const ageInput = document.getElementById('client-age');
+    const guardianSection = document.getElementById('guardian-section');
+    const guardianInput = document.getElementById('parent-guardian-full-name');
+
+    function updateGuardian() {
+      const age = parseInt(ageInput.value, 10);
+      const isMinor = !isNaN(age) && age > 0 && age < 18;
+      guardianSection.classList.toggle('hidden', !isMinor);
+      guardianInput.disabled = !isMinor;
+      guardianInput.required = isMinor;
+      guardianInput.setAttribute('aria-required', String(isMinor));
+    }
+    ageInput.addEventListener('input', updateGuardian);
+    updateGuardian();
+
+    // Checkbox groups: require at least one box, and combine the choices
+    // into one hidden field so they arrive as a single readable line.
+    function setupCheckboxGroup(group, hiddenId, message, format) {
+      const boxes = Array.from(document.querySelectorAll(`input[data-group="${group}"]`));
+      const hidden = document.getElementById(hiddenId);
+      function sync() {
+        const checked = boxes.filter(b => b.checked);
+        hidden.value = format(checked);
+        boxes[0].setCustomValidity(checked.length ? '' : message);
+      }
+      boxes.forEach(b => b.addEventListener('change', sync));
+      sync();
+    }
+
+    setupCheckboxGroup('location', 'location-preference',
+      'Please check at least one session option.',
+      checked => checked.map(b => b.value).join(', '));
+
+    setupCheckboxGroup('availability', 'availability',
+      'Please check at least one time you are available.',
+      checked => {
+        const byDay = {};
+        checked.forEach(b => (byDay[b.dataset.day] ||= []).push(b.value));
+        return Object.entries(byDay).map(([day, times]) => `${day}: ${times.join(', ')}`).join(' | ');
+      });
   </script>
 
 </body>

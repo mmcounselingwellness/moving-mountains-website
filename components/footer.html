@@ -18,12 +18,15 @@
           <dl class="mt-10 space-y-4 text-base/7 text-gray-600">
             <div class="flex gap-x-4">
               <dt class="flex-none">
-                <span class="sr-only">Address</span>
+                <span class="sr-only">Office locations</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="h-7 w-6 text-gray-400">
                   <path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </dt>
-              <dd>213 Mountain Rd, <br />Princeton, MA 01541</dd>
+              <dd class="space-y-4">
+                <p><span class="font-semibold text-gray-900">Princeton</span><br />213 Mountain Rd<br />Princeton, MA 01541</p>
+                <p><span class="font-semibold text-gray-900">Northborough</span><br />27 South St<br />Northborough, MA 01532<br /><span class="text-sm text-gray-500">Directly across from Assabet Park, with access to walking trails</span></p>
+              </dd>
             </div>
             <div class="flex gap-x-4">
               <dt class="flex-none">
@@ -81,6 +84,7 @@
 
     <!-- Local Business Schema Markup -->
     <script type="application/ld+json">
+    [
     {
       "@context": "https://schema.org",
       "@type": "MedicalBusiness",
@@ -147,6 +151,31 @@
           "addressRegion": "MA"
         },
         {
+          "@type": "City",
+          "name": "Northborough",
+          "addressRegion": "MA"
+        },
+        {
+          "@type": "City",
+          "name": "Westborough",
+          "addressRegion": "MA"
+        },
+        {
+          "@type": "City",
+          "name": "Shrewsbury",
+          "addressRegion": "MA"
+        },
+        {
+          "@type": "City",
+          "name": "Marlborough",
+          "addressRegion": "MA"
+        },
+        {
+          "@type": "City",
+          "name": "Southborough",
+          "addressRegion": "MA"
+        },
+        {
           "@type": "State",
           "name": "Massachusetts"
         }
@@ -206,5 +235,39 @@
           }
         ]
       }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "@id": "https://mmcounselingwellness.com/#northborough",
+      "name": "Moving Mountains Counseling & Wellness - Northborough",
+      "image": "https://mmcounselingwellness.com/src/Moving-Mountains-logo-RGB_MM-H-FC.jpg",
+      "url": "https://mmcounselingwellness.com",
+      "email": "info@mmcounselingwellness.com",
+      "priceRange": "$$",
+      "parentOrganization": { "@id": "https://mmcounselingwellness.com" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "27 South St (across from Assabet Park)",
+        "addressLocality": "Northborough",
+        "addressRegion": "MA",
+        "postalCode": "01532",
+        "addressCountry": "US"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "17:00"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Northborough", "addressRegion": "MA" },
+        { "@type": "City", "name": "Westborough", "addressRegion": "MA" },
+        { "@type": "City", "name": "Shrewsbury", "addressRegion": "MA" },
+        { "@type": "City", "name": "Marlborough", "addressRegion": "MA" },
+        { "@type": "City", "name": "Southborough", "addressRegion": "MA" },
+        { "@type": "City", "name": "Worcester", "addressRegion": "MA" }
+      ]
     }
+    ]
     </script>
